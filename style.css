@@ -1588,8 +1588,140 @@ header {
   grid-column: 2 / -1;
 }
 
-/* ── Tournament / Coming soon ─────────────────────────────────────── */
+/* ── Neo Arena / Coming soon ──────────────────────────────────────── */
 .multiplayer-section { padding: 8px 0; }
+
+.neo-arena-panel {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 24px 18px 20px;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.neo-arena-panel::before,
+.neo-arena-panel::after {
+  content: '';
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  border: 2px solid rgba(232, 37, 27, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.neo-arena-panel::before { top: -42px; left: -42px; }
+.neo-arena-panel::after { right: -42px; bottom: -42px; border-color: rgba(255, 214, 10, 0.35); }
+
+.neo-arena-mark {
+  position: relative;
+  width: 92px;
+  height: 68px;
+  margin: 0 auto 12px;
+}
+
+.neo-arena-core,
+.neo-arena-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: var(--border);
+  z-index: 1;
+}
+
+.neo-arena-core {
+  width: 42px;
+  height: 42px;
+  left: 25px;
+  top: 19px;
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.neo-arena-node {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.neo-arena-node-top { top: 0; left: 38px; }
+.neo-arena-node-left { left: 0; top: 48px; }
+.neo-arena-node-right { right: 0; top: 48px; }
+
+.neo-arena-link {
+  position: absolute;
+  height: 2px;
+  background: var(--black);
+  transform-origin: left center;
+  opacity: 0.8;
+}
+
+.neo-arena-link-left { width: 44px; left: 12px; top: 48px; transform: rotate(-38deg); }
+.neo-arena-link-right { width: 44px; left: 42px; top: 48px; transform: rotate(38deg); }
+
+.neo-arena-eyebrow {
+  display: block;
+  color: var(--red);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.neo-arena-title {
+  position: relative;
+  font-size: 2.6rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.neo-arena-text {
+  max-width: 300px;
+  margin: 0 auto 16px;
+  color: #555;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.neo-arena-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 7px;
+  margin-bottom: 13px;
+  padding: 8px 12px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.neo-arena-status span { color: var(--yellow); }
+
+.neo-arena-note {
+  color: #777;
+  font-size: 0.76rem;
+  margin-bottom: 16px;
+}
+
+.neo-arena-classic-btn {
+  position: relative;
+  margin: 0 auto;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 800;
+}
 
 .tournament-coming-soon {
   text-align: center;

@@ -46,7 +46,7 @@ export function configurePlayerSelectOverlay(view = 'ai') {
   if (view === 'tournament') {
     state.gameMode = 'ai';
     state.challenge = null;
-    if (title) { title.hidden = false; title.textContent = 'USDC Bot Bounty'; }
+    if (title) { title.hidden = false; title.textContent = 'Neo Arena'; }
     setHidden('player-select-mode-tabs', true);
     if (aiTab) { aiTab.hidden = true; aiTab.classList.remove('active'); }
     if (tournamentTab) { tournamentTab.hidden = false; tournamentTab.classList.add('active'); }
@@ -89,6 +89,10 @@ export function initPlayerSelectUI() {
 
   // Player-select close button
   on('player-select-close', 'click', () => hideOverlay('player-select-overlay'));
+  on('neo-arena-classic-btn', 'click', () => {
+    configurePlayerSelectOverlay('ai');
+    playSound('buttonClick');
+  });
 
   // Difficulty buttons
   qsa('.difficulty-btn').forEach((btn) => {

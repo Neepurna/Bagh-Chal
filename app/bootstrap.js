@@ -34,7 +34,6 @@ import {
   resumePersistedGame,
   startSandboxBotGame,
   startAdventureGame,
-  startChallengeGame,
   startSandboxGame,
   startMultiplayerGame,
   checkWin
@@ -96,11 +95,6 @@ import {
   initLandingAndOverlays
 } from './ui/landingAndOverlays.js';
 import { initLeaderboardUI } from './ui/leaderboardUI.js';
-import {
-  configureBotBountyUI,
-  initBotBountyUI,
-  refreshBotBountyUI
-} from './ui/botBountyUI.js';
 import { resignChallengeAttempt, submitChallengeMove } from './challenges/challengeService.js';
 
 let auth = null;
@@ -214,10 +208,6 @@ export function bootstrap() {
     startAdventureGame
   });
 
-  configureBotBountyUI({
-    startChallengeGame
-  });
-
   setOnTimeout(() => handleTimeOut());
 
   // ── Auth ───────────────────────────────────────────────────────
@@ -232,7 +222,6 @@ export function bootstrap() {
       state.pendingPostSignInAction = needsUsernameSetup ? redirectAction : null;
       hideAuthLoadingScreen(); // reveal app only after auth is confirmed
       updateUIForSignedInUser();
-      refreshBotBountyUI();
       startSocialListeners();
       if (redirectAction && !needsUsernameSetup) runPostSignInAction(redirectAction);
     },
@@ -242,7 +231,6 @@ export function bootstrap() {
       setSentryUser(null);
       hideAuthLoadingScreen(); // reveal landing page only after auth confirmed absent
       updateUIForSignedOutUser();
-      refreshBotBountyUI();
       stopSocialListeners();
     }
   }));
@@ -255,7 +243,6 @@ export function bootstrap() {
   initProfileMenu();
   initLandingAndOverlays();
   initLeaderboardUI();
-  initBotBountyUI();
 
   // Game-area buttons that only the bootstrap can wire (they need exitToHome
   // and the move history controls together).
